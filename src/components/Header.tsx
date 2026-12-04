@@ -37,6 +37,13 @@ export default function Header() {
           >
             Jokes
           </Link>
+            <Link
+            to='/fetch-movies'
+            className="nav-link"
+            activeProps={{ className: 'nav-link is-active' }}
+          >
+            Movies
+          </Link>
           <a
             href="https://tanstack.com/start/latest/docs/framework/react/overview"
             className="nav-link"

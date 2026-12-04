@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as JokesRouteImport } from './routes/jokes'
+import { Route as FetchMoviesIndexRouteImport } from './routes/fetch-movies/index'
+import { Route as FetchMoviesMovieIdRouteImport } from './routes/fetch-movies/$movieId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,60 @@ const JokesRoute = JokesRouteImport.update({
   path: '/jokes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FetchMoviesIndexRoute = FetchMoviesIndexRouteImport.update({
+  id: '/fetch-movies/',
+  path: '/fetch-movies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FetchMoviesMovieIdRoute = FetchMoviesMovieIdRouteImport.update({
+  id: '/fetch-movies/$movieId',
+  path: '/fetch-movies/$movieId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/jokes': typeof JokesRoute
+  '/fetch-movies/$movieId': typeof FetchMoviesMovieIdRoute
+  '/fetch-movies/': typeof FetchMoviesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/jokes': typeof JokesRoute
+  '/fetch-movies/$movieId': typeof FetchMoviesMovieIdRoute
+  '/fetch-movies': typeof FetchMoviesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/jokes': typeof JokesRoute
+  '/fetch-movies/$movieId': typeof FetchMoviesMovieIdRoute
+  '/fetch-movies/': typeof FetchMoviesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/jokes'
+  fullPaths:
+    '/' | '/about' | '/jokes' | '/fetch-movies/$movieId' | '/fetch-movies/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/jokes'
-  id: '__root__' | '/' | '/about' | '/jokes'
+  to: '/' | '/about' | '/jokes' | '/fetch-movies/$movieId' | '/fetch-movies'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/jokes'
+    | '/fetch-movies/$movieId'
+    | '/fetch-movies/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   JokesRoute: typeof JokesRoute
+  FetchMoviesMovieIdRoute: typeof FetchMoviesMovieIdRoute
+  FetchMoviesIndexRoute: typeof FetchMoviesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +109,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JokesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fetch-movies/': {
+      id: '/fetch-movies/'
+      path: '/fetch-movies'
+      fullPath: '/fetch-movies/'
+      preLoaderRoute: typeof FetchMoviesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fetch-movies/$movieId': {
+      id: '/fetch-movies/$movieId'
+      path: '/fetch-movies/$movieId'
+      fullPath: '/fetch-movies/$movieId'
+      preLoaderRoute: typeof FetchMoviesMovieIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +130,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   JokesRoute: JokesRoute,
+  FetchMoviesMovieIdRoute: FetchMoviesMovieIdRoute,
+  FetchMoviesIndexRoute: FetchMoviesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
